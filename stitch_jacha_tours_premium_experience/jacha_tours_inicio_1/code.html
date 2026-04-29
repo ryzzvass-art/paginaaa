@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JACHA TOURS • Circuito de Cholets</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:wght@500;600;700&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --black: #0a0a0a;
+            --dark: #141218;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: #e6e0e9;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Noto Serif', serif;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -0.02em;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.35), rgba(10, 10, 10, 0.85));
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 1100px;
+            padding: 0 40px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.2rem, 8vw, 6.8rem);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.2rem;
+            color: white;
+        }
+
+        .hero .subtitle {
+            font-size: 1.55rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: #0a0a0a;
+            padding: 20px 55px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.06) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Secciones */
+        section {
+            padding: 140px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            text-align: center;
+            margin-bottom: 80px;
+            color: var(--gold);
+        }
+
+        /* Tarjetas */
+        .card {
+            background: #1f1d23;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 40px;
+            transition: all 0.5s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .card.gold {
+            border-top: 5px solid var(--gold);
+            transform: scale(1.03);
+        }
+
+        .price {
+            font-size: 2.4rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+            padding: 16px 40px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.4s;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #0a0a0a;
+        }
+
+        footer {
+            background: #0a0a0a;
+            padding: 80px 40px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">JACHA TOURS</div>
+            <div>
+                <a href="#" style="color:#e6e0e9; margin:0 20px; text-decoration:none;">Inicio</a>
+                <a href="#" style="color:#e6e0e9; margin:0 20px; text-decoration:none;">Circuito</a>
+                <a href="#" style="color:#e6e0e9; margin:0 20px; text-decoration:none;">Experiencia</a>
+                <a href="#" style="color:#e6e0e9; margin:0 20px; text-decoration:none;">Reservas</a>
+                <a href="#" style="color:#e6e0e9; margin:0 20px; text-decoration:none;">Contacto</a>
+            </div>
+            <a href="#" class="btn-primary">Reservar Ahora</a>
+        </div>
+    </nav>
+
+    <!-- HERO con Video de Fondo -->
+    <section class="hero">
+        <video autoplay muted loop playsinline poster="images/hero/hero-background.png">
+            <source src="videos/hero-background.mp4" type="video/mp4">
+            Tu navegador no soporta el video de fondo.
+        </video>
+
+        <div class="hero-content">
+            <h1>Descubre la <span style="color: var(--gold);">Arquitectura</span><br>Andina Moderna</h1>
+            <p class="subtitle">El Circuito de Cholets — El Alto, Bolivia</p>
+            <a href="#" class="btn-primary">EXPLORAR EL CIRCUITO</a>
+        </div>
+
+        <!-- Flecha hacia abajo -->
+        <div style="position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); color: white; font-size: 3rem; cursor: pointer; animation: bounce 2s infinite;"
+            onclick="window.scrollBy({top: window.innerHeight - 100, behavior: 'smooth'})">
+            ↓
+        </div>
+    </section>
+
+    <!-- Catálogo Arquitectónico -->
+    <section>
+        <h2 class="section-title">CATÁLOGO ARQUITECTÓNICO</h2>
+        <p style="text-align:center; max-width:720px; margin:0 auto 80px; font-size:1.25rem; opacity:0.9;">
+            Precisión geométrica y simbolismo ancestral en cada estructura.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 40px;">
+            <div class="card">
+                <h3 style="color:var(--gold); margin-bottom:12px;">Cholet Crucero</h3>
+                <p style="opacity:0.8;">Inspiración Transatlántica</p>
+                <p><strong>ALTURA:</strong> 7 NIVELES</p>
+                <p><strong>ESTILO:</strong> Náutico-Andino</p>
+                <p style="margin-top:25px;">Símbolo de prosperidad y viaje, fusionando la estética de un navío con la
+                    cosmovisión aimara.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color:var(--gold); margin-bottom:12px;">Cholet Transformer</h3>
+                <p style="opacity:0.8;">Futurismo Industrial</p>
+                <p><strong>CONSTRUCTOR:</strong> Freddy Mamani</p>
+                <p><strong>PANELES:</strong> Robóticos</p>
+                <p style="margin-top:25px;">Una oda a la tecnología y el cambio, con fachadas que parecen cobrar vida
+                    propia.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color:var(--gold); margin-bottom:12px;">Salón Cóndor</h3>
+                <p style="opacity:0.8;">Vuelo Ancestral</p>
+                <p><strong>CAPACIDAD:</strong> 500 PERS.</p>
+                <p><strong>DETALLE:</strong> Pan de Oro</p>
+                <p style="margin-top:25px;">El interior más opulento del circuito, representando la conexión entre el
+                    cielo y la tierra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Niveles de Inmersión -->
+    <section style="background:#1a1820;">
+        <h2 class="section-title">NIVELES DE INMERSIÓN</h2>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto;">
+
+            <div class="card">
+                <h3>BLUE SILVER</h3>
+                <div class="price">$250 <span style="font-size:1rem; opacity:0.7;">/pax</span></div>
+                <ul style="margin: 30px 0; line-height: 2.1;">
+                    <li>✔ Tour Panorámico El Alto</li>
+                    <li>✔ Acceso a 3 Fachadas Icónicas</li>
+                    <li>✔ Guía Bilingüe</li>
+                </ul>
+                <a href="#" class="btn-outline">SELECCIONAR</a>
+            </div>
+
+            <div class="card gold">
+                <div
+                    style="position:absolute; top:-18px; right:30px; background:var(--gold); color:#0a0a0a; padding:6px 24px; font-weight:700; letter-spacing:1px; font-size:0.95rem;">
+                    RECOMENDADO</div>
+                <h3>AURUM GOLD</h3>
+                <div class="price">$550 <span style="font-size:1rem; opacity:0.7;">/pax</span></div>
+                <ul style="margin: 30px 0; line-height: 2.1;">
+                    <li>✔ Todo lo anterior</li>
+                    <li>✔ Almuerzo Gourmet en Cholet</li>
+                    <li>✔ Acceso a Salones de Baile</li>
+                    <li>✔ Transporte Privado Luxury</li>
+                </ul>
+                <a href="#" class="btn-primary" style="width:100%; text-align:center;">SELECCIONAR</a>
+            </div>
+
+            <div class="card">
+                <h3>PLATINUM VIP</h3>
+                <div class="price">$1,200 <span style="font-size:1rem; opacity:0.7;">/pax</span></div>
+                <ul style="margin: 30px 0; line-height: 2.1;">
+                    <li>★ Experiencia Ultra-Privada</li>
+                    <li>★ Acceso Exclusivo a Penthouses</li>
+                    <li>★ Encuentro con Propietarios</li>
+                    <li>★ Sesión Fotográfica Profesional</li>
+                </ul>
+                <a href="#" class="btn-outline">SELECCIONAR</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prepare su Viaje -->
+    <section style="background:#0a0a0a; text-align:center;">
+        <h2 class="section-title">PREPARE SU VIAJE</h2>
+        <p style="font-size:1.4rem; max-width:700px; margin:0 auto 50px;">
+            Seleccione su fecha y asegure su lugar en la experiencia arquitectónica más exclusiva de los Andes.
+        </p>
+
+        <div style="background:#1f1d23; display:inline-block; padding:60px 90px; border:2px solid var(--gold);">
+            <h3 style="color:var(--gold);">PRÓXIMO TOUR</h3>
+            <p style="font-size:3rem; margin:20px 0; color:white;">12 OCT, 2024</p>
+            <p style="font-size:1.3rem; opacity:0.8;">Solo 4 espacios disponibles</p>
+            <a href="#" class="btn-primary" style="margin-top:40px; display:inline-block;">COMPRAR AHORA</a>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size:2.2rem; color:var(--gold); margin-bottom:15px;">JACHA TOURS</p>
+        <p>© 2026 JACHA TOURS. ANCESTRAL MAJESTY, FUTURISTIC LUXURY.</p>
+    </footer>
+
+</body>
+
+</html>
